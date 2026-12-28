@@ -3,6 +3,8 @@ import { box, child, picture } from "./Shapes";
 
 type Photo = { name: string; middle: vec3; gone: SceneObject; amount: number; looked: number };
 
+/** The grandson is at the wearer's left side, and is only heard. */
+const THEO = new vec3(-60, -20, -20);
 const FAR = -112, WIDTH = 19, HEIGHT = WIDTH * 1.25;
 
 /**
@@ -60,17 +62,15 @@ export class PhotosPlace implements Place {
   }
 
   private ask(): void {
-    if (this.beat !== "asked") return;
-    this.stage.words.say("Theo", "Grandma, who is the one in the red scarf?\nLook at her face.", "WhosLaughing");
-    this.stage.clock.after(14, () => this.ask());
+    this.stage.words.ask("Theo", "Grandma, who is the one in the red scarf?\nLook at her face.", "WhosLaughing", THEO);
   }
 
   private told(): void {
     const { words, clock } = this.stage;
     this.beat = "told";
-    words.say("Theo", "Don't you know her, Grandma?", "DontYouKnow");
+    words.say("Theo", "Don't you know her, Grandma?", "DontYouKnow", THEO);
     clock.after(3, () => {
-      words.say("", "Each face goes when you look at it.\nLook just beside the red scarf.", "BesideFace");
+      words.ask("", "Each face goes when you look at it.\nLook just beside the red scarf.", "BesideFace");
       clock.after(3.5, () => (this.beat = "searching"));
     });
   }
@@ -82,8 +82,8 @@ export class PhotosPlace implements Place {
     this.stage.clock.after(4, () =>
       explain(
         this.stage,
-        { who: "Macular degeneration", line: "It may be like this: what you look straight at is what you lose.", voice: "MacularWhat", seconds: 5.2 },
-        { who: "What helps", line: "Say your name when you come in. Give them time to look beside you.", voice: "MacularHelp", seconds: 3.6 },
+        { who: "Macular degeneration", line: "What you look straight at is what you lose.", voice: "MacularWhat", seconds: 5.2 },
+        { who: "What helps", line: "Say your name.\nGive them time to look beside you.", voice: "MacularHelp", seconds: 3.6 },
         new vec3(0, -30, -62),
       ),
     );

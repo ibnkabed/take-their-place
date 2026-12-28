@@ -5,6 +5,8 @@ import { box, boxCollider, child, lathe } from "./Shapes";
 
 type Thing = { object: SceneObject; food: boolean; eaten: boolean; there: boolean; shown: number };
 
+/** She stands behind the wearer's right shoulder, and is only heard. */
+const ELENA = new vec3(60, 0, 40);
 const WARM = new vec4(0.93, 0.9, 0.84, 1);
 const STEEL = new vec4(0.75, 0.78, 0.82, 1);
 
@@ -37,7 +39,10 @@ export class DinnerPlace implements Place {
     this.setTable();
     this.setPlate();
     stage.words.place(new vec3(0, -17, -68));
-    stage.clock.after(1, () => stage.words.say("Elena", "Dinner's ready, Dad.\nTell me when you've finished.", "DinnerReady"));
+    stage.clock.after(1, () => stage.words.say("Elena", "Dinner's ready, Dad.\nTell me when you've finished.", "DinnerReady", ELENA));
+    stage.clock.after(5, () => {
+      if (this.beat === "eating" && this.things.every((t) => !t.eaten)) stage.words.ask("", "Pinch the food to eat it.", "PinchFood");
+    });
   }
 
   update(dt: number): void {
@@ -64,11 +69,11 @@ export class DinnerPlace implements Place {
     const { words, clock } = this.stage;
     this.beat = "told";
     for (const bite of this.bites) bite.enabled = false;
-    words.say("Elena", "But Dad, you've left\nhalf of it.", "LeftHalf");
+    words.say("Elena", "But Dad, you've left\nhalf of it.", "LeftHalf", ELENA);
     clock.after(4, () => {
       this.beat = "turning";
       this.addGrip();
-      words.say("", "Your plate still looks empty.\nTake the rim and turn it.", "StillEmpty");
+      words.ask("", "Your plate still looks empty.\nTake the rim and turn it.", "StillEmpty");
     });
   }
 
@@ -81,7 +86,7 @@ export class DinnerPlace implements Place {
   private explain(): void {
     const { words, clock, leave } = this.stage;
     this.beat = "found";
-    words.say("After a stroke", "It may be like this: the brain stops noticing one side.", "StrokeWhat");
+    words.say("After a stroke, it may be like this", "The brain stops noticing one side.", "StrokeWhat");
     clock.after(6, () => {
       words.say("What helps", "Turn the plate. Put something bright at its left edge.", "StrokeHelp");
       clock.after(3, () => words.offer("Back to the house", new vec3(0, -37, -40), 18, leave));
@@ -139,7 +144,10 @@ export class DinnerPlace implements Place {
       this.grip = this.angleOf(e);
       print("DINNER grip near " + this.near + " angle " + this.grip + " from " + from + " along " + e.interactor.direction);
     });
-    rim.onTriggerUpdate.add((e: InteractorEvent) => this.turn(e));
+    rim.onTriggerUpdate.add((e: InteractorEvent) => {
+      this.stage.words.busy();
+      this.turn(e);
+    });
     rim.onTriggerEnd.add(() => {
       this.grip = null;
       print("DINNER let go at " + this.plate.getTransform().getWorldRotation().toEulerAngles().y.toFixed(2));
@@ -150,6 +158,7 @@ export class DinnerPlace implements Place {
   private eat(thing: Thing): void {
     if (thing.eaten || !thing.there || this.beat !== "eating") return;
     thing.eaten = true;
+    this.stage.words.busy();
     this.stage.sound.effect("Bite");
     print("DINNER ate " + thing.object.name);
   }

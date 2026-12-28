@@ -6,6 +6,8 @@ type Side = { object: SceneObject; look: SceneObject; seen: number; held: number
 
 const FLOOR = -112;
 const BALL = new vec3(-46, FLOOR, -220), NOAH = new vec3(42, FLOOR, -205), CHAIR = new vec3(0, FLOOR, -270);
+/** He is heard from where he stands, long before he is seen. */
+const MOUTH = NOAH.add(new vec3(0, 95, 0));
 /** Degrees from the way the head points: all there up to the first, nothing at the second. */
 const CLEAR = 5, GONE = 9;
 
@@ -19,16 +21,19 @@ export class LivingPlace implements Place {
   private root!: SceneObject;
   private ball!: Side;
   private noah!: Side;
-  private beat: "asked" | "searching" | "ball" | "called" | "both" = "asked";
+  private chair!: SceneObject;
+  private beat: "asked" | "searching" | "ball" | "called" | "met" | "ahead" | "both" = "asked";
   private back = 0;
+  private ahead = 0;
 
   enter(stage: Stage): void {
     this.stage = stage;
     this.beat = "asked";
     this.back = 0;
+    this.ahead = 0;
     this.root = child(stage.root, "Living");
     lathe(this.root, "Carpet", [[0, 0.6], [96, 0.6], [98, 0], [0, 0]], stage.material, new vec4(0.3, 0.42, 0.5, 1), new vec3(0, FLOOR - 1, -225));
-    person(this.root, "Armchair", requireAsset("../Pictures/armchair.png") as Texture, 88, CHAIR);
+    this.chair = person(this.root, "Armchair", requireAsset("../Pictures/armchair.png") as Texture, 88, CHAIR);
     this.ball = this.side("Ball", requireAsset("../Pictures/ball.png") as Texture, 26, BALL);
     this.noah = this.side("Noah", requireAsset("../Pictures/noah.png") as Texture, 108, NOAH);
     stage.words.place(new vec3(0, -3, -68));
@@ -44,6 +49,8 @@ export class LivingPlace implements Place {
       side.held = off < CLEAR + 1 ? side.held + dt : 0;
     }
     if (this.beat === "searching" && this.ball.held > 0.7) this.foundBall();
+    this.ahead = this.angleTo(this.chair) < CLEAR + 3 ? this.ahead + dt : 0;
+    if (this.beat === "ahead" && this.ahead > 0.6) this.showBoth();
     if (this.beat === "called" && this.noah.held > 0.7) this.foundNoah();
   }
 
@@ -53,11 +60,11 @@ export class LivingPlace implements Place {
 
   private ask(): void {
     const { words, clock } = this.stage;
-    words.say("Noah", "Grandma, can you see my ball?", "SeeMyBall");
+    words.say("Noah", "Grandma, can you see my ball?", "SeeMyBall", MOUTH);
     clock.after(4.5, () => {
-      words.say("Noah", "It's right there, on the carpet!", "RightThere");
+      words.say("Noah", "It's right there, on the carpet!", "RightThere", MOUTH);
       clock.after(3.2, () => {
-        words.say("", "Nothing looks missing.\nTurn your head slowly to the left.", "NothingMissing");
+        words.ask("", "Nothing looks missing.\nTurn slowly to the left.", "NothingMissing");
         this.beat = "searching";
       });
     });
@@ -70,9 +77,9 @@ export class LivingPlace implements Place {
     this.stage.words.place(this.toward(BALL));
     words.say("", "There it is.", "ThereItIs");
     clock.after(2.2, () => {
-      words.say("Noah", "And I'm over here, Grandma!", "OverHere");
+      words.say("Noah", "And I'm over here, Grandma!", "OverHere", MOUTH);
       clock.after(2.4, () => {
-        words.say("", "He came from the other side.\nTurn slowly to the right.", "OtherSide");
+        words.ask("", "Now turn slowly to the right.", "OtherSide");
         this.beat = "called";
       });
     });
@@ -80,27 +87,33 @@ export class LivingPlace implements Place {
 
   private foundNoah(): void {
     const { words, clock } = this.stage;
-    this.beat = "both";
+    this.beat = "met";
     print("LIVING noah");
     words.place(this.toward(NOAH));
-    words.say("Noah", "Didn't you see me?", "DidntYouSee");
+    words.say("Noah", "Didn't you see me?", "DidntYouSee", MOUTH);
     clock.after(2.6, () => {
       words.place(new vec3(5, -3, -68));
-      words.say("", "Look ahead again.\nThey were here the whole time.", "HereWholeTime");
-      clock.after(1.5, () => {
-        print("LIVING both");
-        clock.over(1.5, (k) => (this.back = k));
-      });
-      clock.after(6, () => {
-        words.place(new vec3(0, -3, -68));
-        explain(
-          this.stage,
-          { who: "Glaucoma", line: "It may be like this: the sides go,\nand nothing tells you.", voice: "GlaucomaWhat", seconds: 4.2 },
-          { who: "What helps", line: "Keep the floor clear.\nSay you are there as you come near.", voice: "GlaucomaHelp", seconds: 3.6 },
-          new vec3(0, -30, -56),
-        );
-      });
+      words.ask("", "Now look ahead again.", "LookAhead");
+      this.beat = "ahead";
     });
+  }
+
+  /** The sides come back only once the wearer faces the empty middle again, so they see that nothing had moved. */
+  private showBoth(): void {
+    const { words, clock } = this.stage;
+    this.beat = "both";
+    print("LIVING both");
+    words.place(new vec3(0, -3, -68));
+    clock.over(1.5, (k) => (this.back = k));
+    words.say("", "They were here the whole time.", "HereWholeTime");
+    clock.after(4.5, () =>
+      explain(
+        this.stage,
+        { who: "Glaucoma", line: "The sides go, and nothing tells you.", voice: "GlaucomaWhat", seconds: 4.2 },
+        { who: "What helps", line: "Keep the floor clear.\nSay you are there as you come near.", voice: "GlaucomaHelp", seconds: 3.6 },
+        new vec3(0, -30, -56),
+      ),
+    );
   }
 
   /** Where words stand when the wearer has turned to this thing. */

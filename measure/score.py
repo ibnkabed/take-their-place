@@ -16,14 +16,17 @@ if sys.argv[1:]:
     for line in open(sys.argv[1], encoding="utf-8", errors="replace"):
         if m := re.search(r"MEASURE (start (\w+)|done (\w+)|\{.*\})", line):
             if m[2]: run[m[2]] = {}
-            elif m[3]: got[m[3]] = run.pop(m[3])
+            elif m[3]: got.setdefault(m[3], {}).update(run.pop(m[3]))
             else:
                 one = json.loads(m[1]); run.setdefault(one["scene"], {}).setdefault(one["pose"], {})[one["item"]] = one["there"]
     kept.write_text(json.dumps(got, indent=1, sort_keys=True), encoding="utf-8")
 
 all_ = [0, 0, 0]
 for scene, poses in json.loads((HERE / "expected.json").read_text(encoding="utf-8")).items():
-    right = fixed = total = 0
+    if scene not in got:
+        print(f"{scene:8} not measured")
+        continue
+    right = total = 0
     by_item = {}
     for pose, items in poses.items():
         for item, want in items.items():

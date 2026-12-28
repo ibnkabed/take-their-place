@@ -5,6 +5,8 @@ import { box, boxCollider, child, lathe } from "./Shapes";
 const FLOOR = -112;
 /** The dark rug, from the wearer's start: how far away it begins and ends, and half its width. */
 const NEAR = -235, END = -335, HALF = 34;
+/** She calls from the lit room at the end. */
+const ELENA = new vec3(0, 10, -500);
 const WOOD = new vec4(0.86, 0.68, 0.46, 1), DOOR = new vec4(0.95, 0.85, 0.65, 1), DARK = new vec4(0.07, 0.08, 0.13, 1);
 
 /** Dementia. A dark rug lies in the hallway, and the wearer is shown what it can look like: a hole. */
@@ -27,7 +29,7 @@ export class HallPlace implements Place {
     this.setRug();
     stage.words.place(new vec3(0, -4, -68));
     stage.clock.after(1, () => {
-      stage.words.say("Elena", "Lunch is ready, Dad.\nCome on through.", "LunchReady");
+      stage.words.say("Elena", "Lunch is ready, Dad.\nCome on through.", "LunchReady", ELENA);
       stage.clock.after(2.4, () => stage.words.offer("Walk to the door", new vec3(0, -30, -56), 18, () => this.walk()));
     });
   }
@@ -51,9 +53,9 @@ export class HallPlace implements Place {
     this.move(0, 75, 2.4, () => {
       print("HALL stopped at the edge");
       clock.after(1.5, () => {
-        words.say("Elena", "Dad? Why have you stopped?", "WhyStop");
+        words.say("Elena", "Dad? Why have you stopped?", "WhyStop", ELENA);
         clock.after(3, () => {
-          words.say("", "There is a hole in the floor.\nTouch its edge.", "TouchDark");
+          words.ask("", "There is a hole in the floor.\nPoint at it and pinch.", "TouchDark");
           this.waiting = true;
           const touch = child(this.hall, "Dark", new vec3(0, FLOOR, (NEAR + END) / 2));
           boxCollider(touch, new vec3(HALF * 2 + 10, 8, NEAR - END + 10));
@@ -91,8 +93,8 @@ export class HallPlace implements Place {
       print("HALL through");
       explain(
         this.stage,
-        { who: "Dementia", line: "It may be like this: a dark rug can look like a hole.", voice: "DementiaWhat", seconds: 4.3 },
-        { who: "What helps", line: "Take up dark rugs.\nKeep the floor one plain color.", voice: "DementiaHelp", seconds: 3.3 },
+        { who: "Dementia", line: "A dark rug can look like a hole.", voice: "DementiaWhat", seconds: 4.3 },
+        { who: "What helps", line: "Take up dark rugs.\nKeep the floor one plain colour.", voice: "DementiaHelp", seconds: 3.3 },
         new vec3(0, -30, -56),
       );
     });

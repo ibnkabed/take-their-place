@@ -13,7 +13,7 @@ metaInfo:
     []
   tags:
     []
-  lensName: Untitled
+  lensName: Take Their Place
   lensDescriptors:
     - AI_MUTATED
   lensApplicableContext:
@@ -27,7 +27,7 @@ metaInfo:
     - Spectacles
   platformBundlesEnabled: false
   allowSuspend: false
-  iconHash: ""
+  iconHash: 7c3584863aae40763ae63cd702fd828d
   videoPreviewHash: ""
   localizationsHash: ""
   fromTemplateName: Spectacles

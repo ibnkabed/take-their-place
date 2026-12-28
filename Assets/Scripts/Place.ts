@@ -25,10 +25,10 @@ export interface Place {
 
 type Note = { who: string; line: string; voice: SoundName; seconds: number };
 
-/** The same end for every place: what it was, what helps, and the way back. */
+/** The same end for every place: what it was, what helps, and the way back. It is never said to be the illness itself. */
 export function explain(stage: Stage, what: Note, helps: Note, button: vec3): void {
   const { words, clock, leave } = stage;
-  words.say(what.who, what.line, what.voice);
+  words.say(what.who + ", it may be like this", what.line, what.voice);
   clock.after(what.seconds + 1.2, () => {
     words.say(helps.who, helps.line, helps.voice);
     clock.after(helps.seconds, () => words.offer("Back to the house", button, 18, leave));

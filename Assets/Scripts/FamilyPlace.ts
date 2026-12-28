@@ -50,24 +50,28 @@ export class FamilyPlace implements Place {
 
   /** Three people, one after another and then together. */
   private talk(): void {
-    const { words, clock, sound } = this.stage;
+    const { words, clock, sound } = this.stage, mouth = (i: number) => this.mouth(i);
     this.people[1].talking = 4;
-    words.say("Maya", "Mum, do you blenter the sorvel now,\nor shall we gremmet after the pallow?", "MayaLost");
+    words.say("Maya", "Mum, do you blenter the sorvel now,\nor shall we gremmet after the pallow?", "MayaLost", mouth(1));
     clock.after(4.6, () => {
       this.people[0].talking = 3.7;
-      words.say("Ben", "She dorn't prennel it. Mum! The sorvel!\nNow, or after the pallow?", "BenLost");
+      words.say("Ben", "She dorn't prennel it. Mum! The sorvel!\nNow, or after the pallow?", "BenLost", mouth(0));
       clock.after(2.4, () => {
         this.people[2].talking = 2;
-        sound.over("AnnaLost");
+        sound.over("AnnaLost", mouth(2));
       });
       clock.after(5, () => {
-        words.say("", "They are waiting for you.\nTouch the card on the table.", "NoWords");
+        words.ask("", "They are waiting for you.\nPinch the card on the table.", "NoWords");
         this.waiting = true;
         boxCollider(this.card, new vec3(13, 13, 2));
         const touch = this.card.createComponent(Interactable.getTypeName()) as Interactable;
         touch.onTriggerStart.add(() => this.show());
       });
     });
+  }
+
+  private mouth(i: number): vec3 {
+    return new vec3(this.people[i].at.x, 10, BACK);
   }
 
   private show(): void {
@@ -82,19 +86,19 @@ export class FamilyPlace implements Place {
       t.setLocalRotation(quat.angleAxis(-1.05 * (1 - k), vec3.right()));
     });
     clock.after(1.2, () => {
-      this.people[1].talking = 0.9;
-      words.say("Maya", "Tea, Mum?", "TeaMum");
+      this.people[1].talking = 1.2;
+      words.say("Maya", "Cup of tea, Mum?", "TeaMum", this.mouth(1));
       clock.after(1.4, () => words.offer("Yes", new vec3(0, -22.5, -58), 10, () => this.yes()));
     });
   }
 
   private yes(): void {
     this.people[1].talking = 0.9;
-    this.stage.words.say("Maya", "Tea it is.", "TeaGood");
+    this.stage.words.say("Maya", "Lovely. Tea it is.", "TeaGood", this.mouth(1));
     this.stage.clock.after(2.6, () =>
       explain(
         this.stage,
-        { who: "Aphasia", line: "It may be like this: the words arrive, and their meaning does not. You are still you.", voice: "AphasiaWhat", seconds: 5.6 },
+        { who: "Aphasia", line: "The words arrive, and their meaning does not. You are still you.", voice: "AphasiaWhat", seconds: 5.6 },
         { who: "What helps", line: "One person speaks. Short sentences.\nShow a picture.", voice: "AphasiaHelp", seconds: 3.5 },
         new vec3(0, -22.5, -58),
       ),

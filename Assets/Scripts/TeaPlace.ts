@@ -1,13 +1,14 @@
 import { Interactable } from "InteractionKit.lspkg/Components/Interaction/Interactable/Interactable";
 import { InteractorEvent } from "InteractionKit.lspkg/Core/Interactor/InteractorEvent";
 import { explain, Place, Stage } from "./Place";
-import { boxCollider, child, lathe, person, ring } from "./Shapes";
+import { boxCollider, child, lathe, paint, person, ring } from "./Shapes";
 
 type Cup = { object: SceneObject; body: SceneObject; tea: SceneObject; steady: boolean; level: number; at: vec3 };
 type Drop = { object: SceneObject; speed: vec3; left: number };
 
 const TABLE = -28;
 const START = new vec3(9, TABLE, -56), GUEST = new vec3(-8, TABLE, -72);
+const WALTER = new vec3(0, 0, -165);
 const WHITE = new vec4(0.95, 0.93, 0.88, 1), TEA = new vec4(0.75, 0.36, 0.1, 1), GOLD = new vec4(0.9, 0.68, 0.3, 1);
 
 /** Parkinson's. The wearer carries a guest's tea, and the hand that carries it will not be still. */
@@ -23,6 +24,7 @@ export class TeaPlace implements Place {
   private lastDrop = 0;
   private held: { hand: vec3; cup: vec3; near: boolean } | null = null;
   private target = START;
+  private saucer!: SceneObject;
 
   enter(stage: Stage): void {
     this.stage = stage;
@@ -32,7 +34,7 @@ export class TeaPlace implements Place {
     this.root = child(stage.root, "Tea");
     const m = stage.material;
     lathe(this.root, "Table", [[0, 0], [23, 0], [24, -0.6], [24, -1.6], [0, -1.6]], m, new vec4(0.6, 0.42, 0.28, 1), new vec3(0, TABLE, -64));
-    lathe(this.root, "Saucer", [[0, 0.3], [3.4, 0.3], [6, 1.1], [6.2, 1], [3.4, 0], [0, 0]], m, GOLD, GUEST);
+    this.saucer = lathe(this.root, "Saucer", [[0, 0.3], [3.4, 0.3], [6, 1.1], [6.2, 1], [3.4, 0], [0, 0]], m, GOLD, GUEST);
     const pot = child(this.root, "Pot", new vec3(13, TABLE, -73));
     (requireAsset("../GeneratedMeshes/Teapot.glb") as ObjectPrefab).instantiate(pot).getTransform().setLocalPosition(vec3.zero());
     pot.getTransform().setLocalScale(vec3.one().uniformScale(0.72));
@@ -41,13 +43,17 @@ export class TeaPlace implements Place {
     person(this.root, "Walter", requireAsset("../Pictures/walter.png") as Texture, 88, new vec3(0, -80, -165));
     this.cup = this.makeCup(false);
     stage.words.place(new vec3(0, -33, -54));
-    stage.clock.after(1, () => stage.words.say("Walter", "I'd love a cup of tea,\nif you're pouring.", "TeaPlease"));
+    stage.clock.after(1, () => stage.words.say("Walter", "I'd love a cup of tea,\nif you're pouring.", "TeaPlease", WALTER));
+    stage.clock.after(4.6, () => this.askForCup());
   }
 
   update(dt: number): void {
     this.time += dt;
     this.moveDrops(dt);
     const cup = this.cup;
+    // The saucer calls for the cup, and stops when it has it.
+    const call = cup ? 0.5 + 0.5 * Math.sin(this.time * 4) : 0;
+    paint(this.saucer, new vec4(GOLD.x + call * 0.1, GOLD.y + call * 0.25, GOLD.z + call * 0.4, 1));
     if (!cup) return;
     const goal = this.target.add(new vec3(0, this.held ? 5 : 0, 0));
     const step = goal.sub(cup.at).uniformScale(Math.min(1, dt * 9));
@@ -68,6 +74,10 @@ export class TeaPlace implements Place {
   exit(): SceneObject {
     this.cup = null;
     return this.root;
+  }
+
+  private askForCup(): void {
+    if (this.cup && !this.held) this.stage.words.ask("", "Take him the cup.\nPut it on the gold saucer.", "TakeCup");
   }
 
   private pour(cup: Cup, amount: number): void {
@@ -168,27 +178,28 @@ export class TeaPlace implements Place {
     this.stage.sound.effect("Cup");
     print("TEA put down " + (served ? "for the guest" : "on the way") + " level " + cup.level.toFixed(2));
     if (served) this.stage.clock.after(1, () => (cup.steady ? this.lovely() : this.spiltIt(cup)));
+    else this.stage.clock.after(1.5, () => this.askForCup());
   }
 
   private spiltIt(cup: Cup): void {
     const { words, clock } = this.stage;
     this.cup = null;
-    words.say("Walter", "Don't worry about it.\nIt's only tea.", "OnlyTea");
+    words.say("Walter", "Don't worry about it.\nIt's only tea.", "OnlyTea", WALTER);
     clock.after(4, () => {
       cup.object.enabled = false;
       this.puddle.enabled = false;
       this.cup = this.makeCup(true);
-      words.say("", "Try again, with the cup\nthat has two handles.", "TwoHandles");
+      words.ask("", "Try the cup with two handles.", "TwoHandles");
     });
   }
 
   private lovely(): void {
     this.cup = null;
-    this.stage.words.say("Walter", "Lovely. Thank you.", "Lovely");
+    this.stage.words.say("Walter", "Lovely. Thank you.", "Lovely", WALTER);
     this.stage.clock.after(3, () =>
       explain(
         this.stage,
-        { who: "Parkinson's", line: "It may be like this: your hand shakes, and you cannot tell it to stop.", voice: "ParkinsonWhat", seconds: 5.2 },
+        { who: "Parkinson's", line: "Your hand shakes, and you cannot stop it.", voice: "ParkinsonWhat", seconds: 5.2 },
         { who: "What helps", line: "A cup with two handles, not too full. And no hurry.", voice: "ParkinsonHelp", seconds: 3.2 },
         new vec3(0, -40, -50),
       ),

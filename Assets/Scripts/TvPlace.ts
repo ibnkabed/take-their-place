@@ -3,6 +3,7 @@ import { explain, Place, Stage } from "./Place";
 import { box, boxCollider, child, paint, person, picture } from "./Shapes";
 
 const LILY = new vec3(-37, -112, -128), TV = new vec3(36, -8, -138);
+const MOUTH = LILY.add(new vec3(0, 105, 0));
 const LOUD = 0.85, LOW = 0.05;
 const ON = new vec4(0.4, 0.85, 0.45, 1), OFF = new vec4(0.25, 0.28, 0.33, 1), RED = new vec4(0.95, 0.32, 0.25, 1);
 
@@ -56,13 +57,13 @@ export class TvPlace implements Place {
   private lost(): void {
     const { words, clock } = this.stage;
     this.talking = 4;
-    words.say("Lily", "Grandpa! · · · · my · · · ·\n· · whole · · · · · · · !", "LilyStoryLost");
+    words.say("Lily", "Grandpa! · · · · my · · · ·\n· · whole · · · · · · · !", "LilyStoryLost", MOUTH);
     clock.after(5.5, () => {
       this.talking = 1.5;
-      words.say("Lily", "· · · pa? · · · · me?", "LilyAskLost");
+      words.say("Lily", "· · · pa? · · · · me?", "LilyAskLost", MOUTH);
       clock.after(3, () => {
         this.beat = "asked";
-        words.say("", "Her words are lost.\nTurn the TV down, then turn to her.", "TurnDown");
+        words.ask("", "Her words are lost.\nTurn the TV down, then turn to her.", "TurnDown");
       });
     });
   }
@@ -72,11 +73,11 @@ export class TvPlace implements Place {
     this.beat = "heard";
     this.talking = 4;
     print("TV heard");
-    words.say("Lily", "Grandpa! Today I read my story to the\nwhole class, and everybody clapped!", "LilyStory");
+    words.say("Lily", "Grandpa! Today I read my story to the\nwhole class, and everybody clapped!", "LilyStory", MOUTH);
     clock.after(6, () =>
       explain(
         this.stage,
-        { who: "Hearing loss", line: "It may be like this: you hear the voice, and not the words.", voice: "HearingWhat", seconds: 4.2 },
+        { who: "Hearing loss", line: "You hear the voice, and not the words.", voice: "HearingWhat", seconds: 4.2 },
         { who: "What helps", line: "Turn the TV down. Face them, then speak.", voice: "HearingHelp", seconds: 2.8 },
         new vec3(-16, -33, -56),
       ),
@@ -85,6 +86,7 @@ export class TvPlace implements Place {
 
   private press(): void {
     this.low = !this.low;
+    this.stage.words.busy();
     this.stage.sound.effect("Click");
     this.stage.sound.backgroundVolume(this.low ? LOW : LOUD);
     this.bars.forEach((bar, i) => paint(bar, i < (this.low ? 1 : 6) ? ON : OFF));

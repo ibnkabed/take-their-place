@@ -31,6 +31,10 @@ export class Wearer {
     return object;
   }
 
+  exists(name: string): boolean {
+    return !!findSceneObjectByName(name);
+  }
+
   /** Turns the head toward a point, measured from where the wearer sits. */
   async look(x: number, y: number, z: number): Promise<void> {
     const t = this.camera.getTransform(), from = t.getWorldRotation();
@@ -80,16 +84,21 @@ export class Wearer {
 
   /** Waits until these words are in the air. */
   async reads(words: string, seconds = 12): Promise<void> {
-    await waitUntil(() => this.line().includes(words), seconds * 1000, () => 'expected "' + words + '", the words are "' + this.line() + '"');
+    await waitUntil(() => this.said().includes(words), seconds * 1000, () => 'expected "' + words + '", the words are "' + this.said() + '"');
   }
 
   private listen(): void {
     const events = this.find("Line").createComponent("ScriptComponent") as ScriptComponent;
     events.createEvent("UpdateEvent").bind(() => {
-      const said = (this.find("Speaker").getComponent("Component.Text") as Text).text + ": " + this.line();
+      const said = this.said();
       if (said !== this.heard[this.heard.length - 1]) this.heard.push(said);
     });
     LeafLifecycle.getInstance().onCleanup.add(() => events.destroy());
+  }
+
+  /** Who speaks, and what they say. */
+  said(): string {
+    return (this.find("Speaker").getComponent("Component.Text") as Text).text + ": " + this.line();
   }
 
   line(): string {

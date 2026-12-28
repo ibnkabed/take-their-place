@@ -1,20 +1,28 @@
 import { Interactable } from "InteractionKit.lspkg/Components/Interaction/Interactable/Interactable";
 import { box, boxCollider, child, lathe, paint } from "./Shapes";
 
-const CLOSED = new vec4(0.22, 0.27, 0.36, 1);
+const CLOSED = new vec4(0.12, 0.15, 0.22, 1);
 const OPEN = new vec4(0.5, 0.66, 0.9, 1);
 const LIT = new vec4(1, 0.74, 0.4, 1);
 const HOVER = new vec4(0.85, 0.95, 1, 1);
+
+/** Where it stands from the wearer's eyes, how it leans to them, and where a room comes to when it is entered. */
+const HERE = new vec3(0, -21, -66), LEAN = quat.angleAxis(-0.3, vec3.right()), EYES = new vec3(0, -7, -60);
 
 /** The small home on the table: seven rooms, one for each place. It is the way in and out. */
 export class SmallHome {
   readonly object: SceneObject;
   private walls: SceneObject[] = [];
   private lit: boolean[] = [];
+  private awake: boolean[] = [];
+  private hovered = -1;
+  private next = -1;
+  private time = 0;
 
-  constructor(parent: SceneObject, private material: Material, private open: boolean[], onChoose: (room: number) => void) {
-    this.object = child(parent, "SmallHome", new vec3(0, -21, -66));
-    this.object.getTransform().setLocalRotation(quat.angleAxis(-0.3, vec3.right()));
+  constructor(parent: SceneObject, private material: Material, onChoose: (room: number) => void) {
+    this.object = child(parent, "SmallHome", HERE);
+    this.object.getTransform().setLocalRotation(LEAN);
+    this.stand(0.001);
     const wood = new vec4(0.95, 0.75, 0.52, 1), roof = new vec4(0.95, 0.4, 0.3, 1);
     box(this.object, "Base", new vec3(37, 1, 12), material, wood, new vec3(0, -0.5, 0));
     box(this.object, "Floor", new vec3(35, 0.6, 10), material, wood, new vec3(0, 9.3, 0));
@@ -29,27 +37,64 @@ export class SmallHome {
       const width = below ? 34 / 3 : 34 / 4;
       const x = -17 + width * ((below ? i : i - 3) + 0.5);
       const room = child(this.object, "Room" + (i + 1), new vec3(x, below ? 4.5 : 14.1, 0));
-      this.walls.push(box(room, "Back", new vec3(width - 0.8, 8.6, 0.5), material, open[i] ? OPEN : CLOSED, new vec3(0, 0, -4.5)));
+      this.walls.push(box(room, "Back", new vec3(width - 0.8, 8.6, 0.5), material, CLOSED, new vec3(0, 0, -4.5)));
       box(room, "Side", new vec3(0.5, 9, 9.6), material, wood, new vec3(-width / 2, 0, 0));
       if (i === 2 || i === 6) box(room, "Side", new vec3(0.5, 9, 9.6), material, wood, new vec3(width / 2, 0, 0));
       this.furnish(i, room);
       this.lit.push(false);
-      if (!open[i]) continue;
+      this.awake.push(false);
       boxCollider(room, new vec3(width - 0.6, 9, 9));
       const touch = room.createComponent(Interactable.getTypeName()) as Interactable;
-      touch.onHoverEnter.add(() => this.color(i, true));
-      touch.onHoverExit.add(() => this.color(i, false));
+      touch.onHoverEnter.add(() => this.color((this.hovered = i)));
+      touch.onHoverExit.add(() => {
+        if (this.hovered === i) this.hovered = -1;
+        this.color(i);
+      });
       touch.onTriggerEnd.add(() => onChoose(i));
     }
   }
 
   light(room: number): void {
     this.lit[room] = true;
-    this.color(room, false);
+    this.color(room);
   }
 
-  private color(room: number, hover: boolean): void {
-    paint(this.walls[room], hover ? HOVER : this.lit[room] ? LIT : this.open[room] ? OPEN : CLOSED);
+  /** The light goes on in a room for the first time. */
+  wake(room: number): void {
+    this.awake[room] = true;
+    this.color(room);
+  }
+
+  /** This room breathes, so that nobody has to choose. -1 for none. */
+  invite(room: number): void {
+    const before = this.next;
+    this.next = room;
+    if (before >= 0) this.color(before);
+  }
+
+  breathe(dt: number): void {
+    this.time += dt;
+    if (this.next < 0 || this.next === this.hovered) return;
+    const k = 0.5 - 0.5 * Math.cos(this.time * 2.6);
+    paint(this.walls[this.next], vec4.lerp(OPEN, HOVER, k * 0.8));
+  }
+
+  stand(size: number): void {
+    const t = this.object.getTransform();
+    t.setLocalPosition(HERE);
+    t.setLocalScale(vec3.one().uniformScale(size));
+  }
+
+  /** k from 0, standing on the table, to 1: the chosen room has come up to the wearer's eyes and filled them. */
+  approach(room: number, size: number, k: number): void {
+    const t = this.object.getTransform(), inside = this.walls[room].getParent().getTransform().getLocalPosition();
+    const from = HERE.add(LEAN.multiplyVec3(inside.uniformScale(size))), now = size * (1 + 1.9 * k);
+    t.setLocalScale(vec3.one().uniformScale(now));
+    t.setLocalPosition(vec3.lerp(from, EYES, k).sub(LEAN.multiplyVec3(inside.uniformScale(now))));
+  }
+
+  private color(room: number): void {
+    paint(this.walls[room], this.hovered === room ? HOVER : this.lit[room] ? LIT : this.awake[room] ? OPEN : CLOSED);
   }
 
   /** One thing in each room says what it is, with no words. */

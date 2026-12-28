@@ -37,7 +37,7 @@ The example the build is judged against (proposed; the people are invented): Sam
 | 3 | Parkinson's | Sitting room | You pour tea for a guest; the cup shakes and spills | A cup with two handles |
 | 4 | Hearing loss | In front of the TV | Your granddaughter's words are lost in the noise | Turn the TV down, face her |
 | 5 | Aphasia | Family gathering | The family talks to you and the words make no sense | A short sentence with a gesture or a picture |
-| 6 | Dementia | Hallway | A dark rug looks like a hole in the floor | Take the rug up, and keep the floor one plain color |
+| 6 | Dementia | Hallway | A dark rug looks like a hole in the floor | Take the rug up, and keep the floor one plain colour |
 | 7 | Glaucoma | Living room | You miss a ball on the carpet and a child coming from the side, and nothing looks missing | Keep the floor clear, and say you are there as you come near. The wearer finds them by turning the head slowly |
 
 ## Hands and input
@@ -49,14 +49,17 @@ The example the build is judged against (proposed; the people are invented): Sam
 - Photo wall, facing Lily, scanning the room: head direction only.
 - Targets are big and highlight when aimed at.
 - Voice: none.
+- Somebody who does nothing for 14 seconds is told again, and is then shown a small "Leave" button. A scene left early stays dark and can be tried again.
 
 ## When things show
+- Opening: a child's voice asks "Mum, what is it like to be them?", the small home rises, and a light goes on in each room. One room breathes, so nobody has to choose.
+- The small home comes back in front of a wearer who has turned or moved away from it.
 - One scene at a time. Nothing names the condition while it is happening.
 - Each scene has three beats: it happens to you, what you missed, what helps.
 - The name of the condition and one short line about it: show after the user has met the difficulty, hide when the scene ends (default).
 - The small home: returns when a scene ends. A visited room stays lit in a warm color (proposed).
 - Ending, when all seven rooms are lit: one question, spoken and written (proposed): "Who near you lives like this? What will you do for them?"
-- If something needs attention out of view: a sound from its direction (default).
+- Each speaker is heard from where they stand. If something needs attention out of view: a sound from its direction (default).
 
 ## Done criteria
 The learner's own test: "If the wearer really senses it, and is really put in the patient's place, that is what I want to see and try." In the preview that means:
@@ -66,12 +69,22 @@ The learner's own test: "If the wearer really senses it, and is really put in th
 4. In every working scene you can make the one change that helps, and the difference is seen or heard at once.
 5. After the last room, the closing question is seen and heard, and the Lens ends there.
 
-Tests (LEAF, `Assets/Tests/`, run in Lens Studio's preview on 2026-12-28; all eleven pass):
+Tests (LEAF, `Assets/Tests/`, run in Lens Studio's preview on 2026-12-28; all pass on the final version):
 - One test for each room and one for the whole home cover criteria 1 to 4: enter by a pinch, lose what should be lost, nothing names the condition before it is lived, make the change that helps, come back to a lit room.
 - `whole_home` visits all seven rooms and covers criterion 5: the closing question comes after the last room and not before.
 - `reach_tv`, `reach_family` and `reach_hall` do the same with a whole simulated arm that must really reach what it touches.
 - Each room's test was also run on a room broken on purpose, and failed for that reason.
-- No test: that sounds are really heard (only that the app plays them), that a real hand can turn the plate and carry the cup (a simulated hand does), and the learner's own test, that the wearer senses it.
+- Six invented people, a simulation and not real users: Omar does nothing and leaves, Nina pinches too early and twice, Grace puts the cup down halfway, Karl turns his chair and looks the wrong way, Rosa visits one room twice, and Ivan is in a scene when it breaks. Each is a test.
+- Every spoken line was given to a speech recogniser on the same PC (whisper.cpp, small.en), to check that the words can be made out. Through the loud TV it understood none of Lily's words, and with the TV low, all of them.
+- No test: that a person really hears the sounds (only that the app plays them), that a real hand can turn the plate and carry the cup (a simulated hand does), and the learner's own test, that the wearer senses it.
+
+## The number
+**271 of 271.** In 96 poses across the seven scenes, everything that should be missing was missing, and everything that should be there was there. The poses and the right answers were written and committed before anything was measured (`measure/expected.py`), and the strips between "gone" and "there" were left out beforehand.
+
+- The simplest alternative is a picture or a film, which cannot follow the wearer. Given its best case, it is right in 192 of 271 (70.8%).
+- Where it falls furthest behind: dinner 50%, family 50%, hallway 50%, living room 60%. Where a film would do nearly as well by this count: the photo wall (95.9%, because only one face is lost at a time), the TV (87.5%) and the tea (100%).
+- A dinner scene broken on purpose fell to 75.5%, so the count does notice a fault.
+- What it is: the state of the running Lens in Lens Studio's preview, with a simulated head and hand. What it is not: a medical measurement, or proof of how it feels on real glasses.
 
 ## Out of scope
 - Diagnosis, treatment, or advice for patients.
