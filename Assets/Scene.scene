@@ -856,9 +856,9 @@
 - !<ScriptComponent/4706011a-bbe9-4fa2-becc-da6d6e42829d>
   PrefabRemaps:
     []
-  Name: PlateTrial
+  Name: TakeTheirPlace
   Enabled: true
-  ScriptAsset: !<reference> 27a6b04a-d189-46fc-8944-6e567b49374b
+  ScriptAsset: !<reference> 7b643b25-9835-48d9-a6bc-9a1175ab8524
   ScriptInputsDefault:
     {}
   ScriptTypesDefault:
@@ -964,11 +964,11 @@
 - !<SceneObject/5ef1eeac-78eb-457d-87a2-68090b2bbaa6>
   PrefabRemaps:
     []
-  Name: PlateRoot
+  Name: TakeTheirPlace
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: -32.000000, z: -55.000000}
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
