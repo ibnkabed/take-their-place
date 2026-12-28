@@ -8,6 +8,7 @@ M = Path.home() / ".cache/hyperframes/tts"
 OUT = Path(__file__).resolve().parent.parent / "take-their-place/Assets/Sounds"
 NARRATOR, ELENA = "af_heart", "bf_emma"
 THEO, WALTER, LILY, MAYA, BEN, ANNA = "am_puck", "bm_george", "af_nova", "af_bella", "am_michael", "bf_isabella"
+NOAH = "af_sky"  # a small boy: the same voice, a little higher
 LINES = {
     "Welcome": (NARRATOR, 0.92, "Someone lives in every room. Touch one, to take their place."),
     "WhoNearYou": (NARRATOR, 0.86, "Who near you lives like this?"),
@@ -55,11 +56,24 @@ LINES = {
     "OnlyRug": (NARRATOR, 0.88, "It was only a rug."),
     "DementiaWhat": (NARRATOR, 0.92, "With dementia, it may be like this. A dark rug can look like a hole."),
     "DementiaHelp": (NARRATOR, 0.92, "Take up dark rugs. Keep the floor one plain colour."),
+    # 7. Glaucoma: the living room. Noah is the grandson.
+    "SeeMyBall": (NOAH, 0.85, "Grandma, can you see my ball?"),
+    "RightThere": (NOAH, 0.85, "It's right there, on the carpet!"),
+    "NothingMissing": (NARRATOR, 0.9, "Nothing looks missing. Turn your head slowly to the left."),
+    "ThereItIs": (NARRATOR, 0.88, "There it is."),
+    "OverHere": (NOAH, 0.85, "And I'm over here, Grandma!"),
+    "OtherSide": (NARRATOR, 0.9, "He came from the other side. Turn slowly to the right."),
+    "DidntYouSee": (NOAH, 0.85, "Didn't you see me?"),
+    "HereWholeTime": (NARRATOR, 0.88, "Look ahead again. They were here the whole time."),
+    "GlaucomaWhat": (NARRATOR, 0.92, "With glaucoma, it may be like this. The sides go, and nothing tells you."),
+    "GlaucomaHelp": (NARRATOR, 0.92, "Keep the floor clear. Say you are there as you come near."),
 }
 k = Kokoro(str(M / "models/kokoro-v1.0.onnx"), str(M / "voices/voices-v1.0.bin"))
 for name, (voice, speed, text) in LINES.items():
     if sys.argv[1:] and name not in sys.argv[1:]: continue
     a, r = k.create(text, voice=voice, speed=speed, lang="en-gb" if voice[0] == "b" else "en-us")
+    if voice == NOAH:
+        a = np.interp(np.arange(0, len(a) - 1, 1.16), np.arange(len(a)), a)
     on = np.where(np.abs(a) > 0.01)[0]
     a = a[max(0, on[0] - r // 25): on[-1] + r // 8]
     a = a / np.abs(a).max() * 0.8

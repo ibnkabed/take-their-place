@@ -38,7 +38,7 @@ The example the build is judged against (proposed; the people are invented): Sam
 | 4 | Hearing loss | In front of the TV | Your granddaughter's words are lost in the noise | Turn the TV down, face her |
 | 5 | Aphasia | Family gathering | The family talks to you and the words make no sense | A short sentence with a gesture or a picture |
 | 6 | Dementia | Hallway | A dark rug looks like a hole in the floor | Take the rug up, and keep the floor one plain color |
-| 7 | Glaucoma | Living room | You miss a toy on the floor and a child coming from the side | Scan by turning your head |
+| 7 | Glaucoma | Living room | You miss a ball on the carpet and a child coming from the side, and nothing looks missing | Keep the floor clear, and say you are there as you come near. The wearer finds them by turning the head slowly |
 
 ## Hands and input
 - Choose a room: pinch it. The room is the target, about 8 cm wide or more (default).
@@ -66,6 +66,13 @@ The learner's own test: "If the wearer really senses it, and is really put in th
 4. In every working scene you can make the one change that helps, and the difference is seen or heard at once.
 5. After the last room, the closing question is seen and heard, and the Lens ends there.
 
+Tests (LEAF, `Assets/Tests/`, run in Lens Studio's preview on 2026-12-28; all eleven pass):
+- One test for each room and one for the whole home cover criteria 1 to 4: enter by a pinch, lose what should be lost, nothing names the condition before it is lived, make the change that helps, come back to a lit room.
+- `whole_home` visits all seven rooms and covers criterion 5: the closing question comes after the last room and not before.
+- `reach_tv`, `reach_family` and `reach_hall` do the same with a whole simulated arm that must really reach what it touches.
+- Each room's test was also run on a room broken on purpose, and failed for that reason.
+- No test: that sounds are really heard (only that the app plays them), that a real hand can turn the plate and carry the cup (a simulated hand does), and the learner's own test, that the wearer senses it.
+
 ## Out of scope
 - Diagnosis, treatment, or advice for patients.
 - Recording or recognizing any real person or object.
@@ -77,7 +84,8 @@ The learner's own test: "If the wearer really senses it, and is really put in th
 - A simulation is not the illness. Research on disability simulations (Nario-Redmond and others, 2017) found they can raise pity and lower the respect people have for what patients can do. So every scene ends with what helps, and the Lens says "it may be like this", never "this is how it feels".
 - Each medical description and each kind of help is checked against a medical source before its scene is built, and changed here if the source disagrees.
 - The glasses add sound but do not mute the real room, so the hearing scene works only on its own virtual voices.
-- The narrow view of the glasses could be mistaken for the glaucoma scene. Only real glasses can settle this.
+- The narrow view of the glasses could be mistaken for the glaucoma scene. So the ball and the child stand well inside the view and are still missing, and both can be seen there at the end. Only real glasses can settle whether this is clear.
+- Glaucoma follows the direction of the head, not the eyes. How far to the side things go is our approximation.
 - Macular degeneration follows the direction of the head, not the eyes.
 - Feel unproven: comfort, real hand tracking, real sound in a real room. No SPECS device was used.
 

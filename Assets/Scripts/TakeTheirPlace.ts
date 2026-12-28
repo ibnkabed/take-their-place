@@ -2,6 +2,7 @@ import { Clock } from "./Clock";
 import { DinnerPlace } from "./DinnerPlace";
 import { FamilyPlace } from "./FamilyPlace";
 import { HallPlace } from "./HallPlace";
+import { LivingPlace } from "./LivingPlace";
 import { PhotosPlace } from "./PhotosPlace";
 import { Place } from "./Place";
 import { SmallHome } from "./SmallHome";
@@ -19,8 +20,8 @@ export class TakeTheirPlace extends BaseScriptComponent {
   @input camera!: SceneObject;
   @input material!: Material;
 
-  /** The seven rooms in order. A room with no place yet stays closed. */
-  private places: (Place | null)[] = [new DinnerPlace(), new PhotosPlace(), new TeaPlace(), new TvPlace(), new FamilyPlace(), new HallPlace(), null];
+  /** The seven rooms in order. */
+  private places: (Place | null)[] = [new DinnerPlace(), new PhotosPlace(), new TeaPlace(), new TvPlace(), new FamilyPlace(), new HallPlace(), new LivingPlace()];
   private visited = new Set<number>();
   private home!: SmallHome;
   private words!: WordsUI;

@@ -31,3 +31,6 @@ ls-live-instance.json.tmp
 
 # A picture of the scene that Lens Studio writes again on every edit
 /.virtual-scene.json
+
+# Added by Lens Studio (LEAF plugin)
+leaf_plugin_settings.json
