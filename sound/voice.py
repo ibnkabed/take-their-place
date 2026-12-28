@@ -1,11 +1,11 @@
 """Every spoken line of the seven scenes, made on this PC with Kokoro (Apache-2.0). Invented people, no real voice.
-python -I voice.py [name ...]   writes take-their-place/Assets/Sounds/<name>.wav and prints the lengths."""
+python -I voice.py [name ...]   writes Assets/Sounds/<name>.wav and prints the lengths."""
 import sys
 from pathlib import Path
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 M = Path.home() / ".cache/hyperframes/tts"
-OUT = Path(__file__).resolve().parent.parent / "take-their-place/Assets/Sounds"
+OUT = Path(__file__).resolve().parent.parent / "Assets/Sounds"
 NARRATOR, ELENA = "af_heart", "bf_emma"
 THEO, WALTER, LILY, MAYA, BEN, ANNA = "am_puck", "bm_george", "af_nova", "af_bella", "am_michael", "bf_isabella"
 NOAH = "af_sky"  # a small boy: the same voice, a little higher

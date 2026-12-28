@@ -1,6 +1,6 @@
 // Small sounds made by Snap's own synthesis tool (Apache-2.0): node effects.js <build-sfx/tools folder>
 const path = require("path"), audio = require(path.resolve(process.argv[2]));
-const out = path.join(__dirname, "..", "take-their-place", "Assets", "Sounds"), p = audio.sfx_presets;
+const out = path.join(__dirname, "..", "Assets", "Sounds"), p = audio.sfx_presets;
 const save = (name, buf, gain) => {
   audio.mix_bus.masterChain(buf, { normalize: "peak" });
   for (const c of buf.left ? [buf.left, buf.right] : [buf]) for (let i = 0; i < c.length; i++) c[i] *= gain;

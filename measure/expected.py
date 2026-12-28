@@ -2,7 +2,7 @@
 
 It knows where things stand in each scene and what the condition takes away. It does not read or run the Lens's code.
 Answers in the narrow band between "gone" and "there" are left out here, beforehand, never afterwards.
-    python -I expected.py     writes expected.json (the answers) and ../take-their-place/Assets/Tests/Poses.ts (the poses only)
+    python -I expected.py     writes expected.json (the answers) and ../Assets/Tests/Poses.ts (the poses only)
 """
 import json, math
 from pathlib import Path
@@ -79,7 +79,7 @@ for back in (False, True):
                 answer("living", name, item, back or off <= 5)
 
 (HERE / "expected.json").write_text(json.dumps(answers, indent=1), encoding="utf-8")
-(HERE / "../take-their-place/Assets/Tests/Poses.ts").write_text(
+(HERE / "../Assets/Tests/Poses.ts").write_text(
     "/** Written by measure/expected.py: only where to look and what to do. The right answers are not here. */\n"
     "export type Pose = { name: string; look?: number[]; turn?: number; loud?: boolean; touched?: boolean; back?: boolean };\n"
     "export const POSES: { [scene: string]: Pose[] } = " + json.dumps(poses) + ";\n", encoding="utf-8", newline="\n")

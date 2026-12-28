@@ -4,7 +4,7 @@ import re, sys, ast, subprocess, tempfile, shutil
 from pathlib import Path
 import numpy as np, soundfile as sf
 from scipy.signal import resample_poly
-HERE = Path(__file__).resolve().parent; SOUNDS = HERE.parent / "take-their-place/Assets/Sounds"
+HERE = Path(__file__).resolve().parent; SOUNDS = HERE.parent / "Assets/Sounds"
 tree = ast.parse((HERE / "voice.py").read_text(encoding="utf-8"))
 lines = next(n.value for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "LINES")
 TEXT = {k.value: v.elts[2].value for k, v in zip(lines.keys, lines.values)}

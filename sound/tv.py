@@ -1,7 +1,7 @@
 """The match on the TV: the invented commentator from voice.py over a crowd. python -I tv.py"""
 from pathlib import Path
 import numpy as np, soundfile as sf
-OUT = Path(__file__).resolve().parent.parent / "take-their-place/Assets/Sounds"
+OUT = Path(__file__).resolve().parent.parent / "Assets/Sounds"
 a, r = sf.read(OUT / "News1.wav")
 n = len(a); g = np.random.default_rng(3); t = np.arange(n) / r
 F = np.fft.rfft(g.normal(size=n)); f = np.fft.rfftfreq(n, 1 / r)
