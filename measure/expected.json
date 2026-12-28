@@ -1,0 +1,479 @@
+{
+ "dinner": {
+  "look 0 turn 0": {
+   "Corn0": true,
+   "Broccoli1": true,
+   "Carrot2": true,
+   "Tomato3": true,
+   "Chicken4": false,
+   "Corn5": false,
+   "Tomato6": false,
+   "Broccoli7": false
+  },
+  "look 0 turn 45": {
+   "Corn0": true,
+   "Broccoli1": false,
+   "Carrot2": true,
+   "Tomato3": true,
+   "Chicken4": false,
+   "Corn5": false,
+   "Tomato6": false,
+   "Broccoli7": true
+  },
+  "look 0 turn 90": {
+   "Corn0": false,
+   "Broccoli1": false,
+   "Carrot2": true,
+   "Tomato3": true,
+   "Corn5": false,
+   "Tomato6": false,
+   "Broccoli7": true
+  },
+  "look 0 turn 135": {
+   "Corn0": false,
+   "Broccoli1": false,
+   "Carrot2": false,
+   "Tomato3": true,
+   "Chicken4": true,
+   "Corn5": false,
+   "Tomato6": true,
+   "Broccoli7": true
+  },
+  "look 0 turn 180": {
+   "Corn0": false,
+   "Broccoli1": false,
+   "Carrot2": false,
+   "Tomato3": false,
+   "Chicken4": true,
+   "Corn5": true,
+   "Tomato6": true,
+   "Broccoli7": true
+  },
+  "look 0 turn 225": {
+   "Corn0": false,
+   "Broccoli1": true,
+   "Carrot2": false,
+   "Tomato3": false,
+   "Chicken4": true,
+   "Corn5": true,
+   "Tomato6": true,
+   "Broccoli7": false
+  },
+  "look 0 turn 270": {
+   "Corn0": true,
+   "Broccoli1": true,
+   "Carrot2": false,
+   "Tomato3": false,
+   "Corn5": true,
+   "Tomato6": true,
+   "Broccoli7": false
+  },
+  "look 0 turn 315": {
+   "Corn0": true,
+   "Broccoli1": true,
+   "Carrot2": true,
+   "Tomato3": false,
+   "Chicken4": false,
+   "Corn5": true,
+   "Tomato6": false,
+   "Broccoli7": false
+  },
+  "look -15 turn 0": {
+   "Corn0": true,
+   "Tomato6": false
+  },
+  "look -15 turn 45": {
+   "Carrot2": true,
+   "Corn5": false,
+   "Tomato6": false
+  },
+  "look -15 turn 90": {
+   "Tomato3": true,
+   "Corn5": false,
+   "Tomato6": false
+  },
+  "look -15 turn 135": {
+   "Broccoli1": false,
+   "Broccoli7": true
+  },
+  "look -15 turn 180": {
+   "Corn0": false,
+   "Tomato6": true
+  },
+  "look -15 turn 225": {
+   "Carrot2": false,
+   "Corn5": true,
+   "Tomato6": true
+  },
+  "look -15 turn 270": {
+   "Tomato3": false,
+   "Corn5": true,
+   "Tomato6": true
+  },
+  "look -15 turn 315": {
+   "Broccoli1": true,
+   "Broccoli7": false
+  },
+  "look 15 turn 0": {
+   "Carrot2": true,
+   "Tomato6": false
+  },
+  "look 15 turn 45": {
+   "Carrot2": true,
+   "Tomato3": true,
+   "Corn5": false,
+   "Tomato6": false
+  },
+  "look 15 turn 90": {
+   "Broccoli1": false,
+   "Broccoli7": true
+  },
+  "look 15 turn 135": {
+   "Corn0": false,
+   "Broccoli7": true
+  },
+  "look 15 turn 180": {
+   "Carrot2": false,
+   "Tomato6": true
+  },
+  "look 15 turn 225": {
+   "Carrot2": false,
+   "Tomato3": false,
+   "Corn5": true,
+   "Tomato6": true
+  },
+  "look 15 turn 270": {
+   "Broccoli1": true,
+   "Broccoli7": false
+  },
+  "look 15 turn 315": {
+   "Corn0": true,
+   "Broccoli7": false
+  }
+ },
+ "photos": {
+  "look -22 16": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look -11.5 16": {
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look 0 16": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look 11.5 16": {
+   "Boy": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look 22 16": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look -22 8": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look -11.5 8": {
+   "Boy": false,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look 0 8": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look 11.5 8": {
+   "Boy": true,
+   "Aunt": false,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look 22 8": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look -22 -6": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look -11.5 -6": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look 0 -6": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look 11.5 -6": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look 22 -6": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look -22 -18": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look -11.5 -18": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": false,
+   "Grandpa": true
+  },
+  "look 0 -18": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look 11.5 -18": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": false
+  },
+  "look 22 -18": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look -22 -30": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look -11.5 -30": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look 0 -30": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look 11.5 -30": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  },
+  "look 22 -30": {
+   "Boy": true,
+   "Aunt": true,
+   "Nora": true,
+   "Grandpa": true
+  }
+ },
+ "tea": {
+  "straight": {
+   "before": false,
+   "one handle": true,
+   "two handles": false
+  },
+  "slow": {
+   "before": false,
+   "one handle": true,
+   "two handles": false
+  },
+  "round": {
+   "before": false,
+   "one handle": true,
+   "two handles": false
+  }
+ },
+ "tv": {
+  "loud yaw -16": {
+   "words": false
+  },
+  "loud yaw 0": {
+   "words": false
+  },
+  "loud yaw 20": {
+   "words": false
+  },
+  "loud yaw -40": {
+   "words": false
+  },
+  "low yaw 20": {
+   "words": false
+  },
+  "low yaw 0": {
+   "words": false
+  },
+  "low yaw -40": {
+   "words": false
+  },
+  "low yaw -16": {
+   "words": true
+  }
+ },
+ "family": {
+  "Maya, all talking": {
+   "words": false
+  },
+  "Ben, all talking": {
+   "words": false
+  },
+  "Maya, with the card": {
+   "words": true
+  },
+  "Maya, after the answer": {
+   "words": true
+  }
+ },
+ "hall": {
+  "before look -60": {
+   "hole": true
+  },
+  "before look -25": {
+   "hole": true
+  },
+  "before look 0": {
+   "hole": true
+  },
+  "before look 25": {
+   "hole": true
+  },
+  "before look 60": {
+   "hole": true
+  },
+  "after look -60": {
+   "hole": false
+  },
+  "after look -25": {
+   "hole": false
+  },
+  "after look 0": {
+   "hole": false
+  },
+  "after look 25": {
+   "hole": false
+  },
+  "after look 60": {
+   "hole": false
+  }
+ },
+ "living": {
+  "yaw 32": {
+   "Ball": false,
+   "Noah": false
+  },
+  "yaw 28": {
+   "Ball": false,
+   "Noah": false
+  },
+  "yaw 24": {
+   "Ball": false,
+   "Noah": false
+  },
+  "yaw 20": {
+   "Ball": false
+  },
+  "yaw 16": {
+   "Ball": false,
+   "Noah": true
+  },
+  "yaw 12": {
+   "Ball": false,
+   "Noah": true
+  },
+  "yaw 8": {
+   "Ball": false,
+   "Noah": true
+  },
+  "yaw 4": {
+   "Ball": false
+  },
+  "yaw 0": {
+   "Ball": false,
+   "Noah": false
+  },
+  "yaw -4": {
+   "Noah": false
+  },
+  "yaw -8": {
+   "Ball": true,
+   "Noah": false
+  },
+  "yaw -12": {
+   "Ball": true,
+   "Noah": false
+  },
+  "yaw -16": {
+   "Ball": true,
+   "Noah": false
+  },
+  "yaw -20": {
+   "Noah": false
+  },
+  "yaw -24": {
+   "Ball": false,
+   "Noah": false
+  },
+  "yaw -28": {
+   "Ball": false,
+   "Noah": false
+  },
+  "yaw -32": {
+   "Ball": false,
+   "Noah": false
+  },
+  "end 24": {
+   "Ball": true,
+   "Noah": true
+  },
+  "end 12": {
+   "Ball": true,
+   "Noah": true
+  },
+  "end 0": {
+   "Ball": true,
+   "Noah": true
+  },
+  "end -12": {
+   "Ball": true,
+   "Noah": true
+  },
+  "end -24": {
+   "Ball": true,
+   "Noah": true
+  }
+ }
+}
