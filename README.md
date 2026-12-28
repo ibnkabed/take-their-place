@@ -39,7 +39,7 @@ What is missing depends on where **your own head** is turned: turn it, and the g
 - **Seventeen automatic tests** (LEAF, in [`Assets/Tests`](Assets/Tests)) play every room from beginning to end, the whole house in one go, three rooms with a simulated arm that must really reach, and six invented visitors who do it wrong: one does nothing, one turns around, one puts the cup down halfway.
 - Every medical line has its source, or says it has none: [SOURCES.md](SOURCES.md).
 
-**What this does not prove.** All of it ran in Lens Studio's preview with a simulated head and hand. It was never worn on real glasses, and no real person has tried it. The number says the Lens does what it should. It is not a medical measurement, and a simulation is not the illness. The glasses give the direction of the head, not of the eyes, so the head stands in for them.
+**What this does not prove.** All of it ran in Lens Studio's preview with a simulated head and hand. It was never worn on real glasses, and no patient or family has tried it. The number says the Lens does what it should. It is not a medical measurement, and a simulation is not the illness. The glasses give the direction of the head, not of the eyes, so the head stands in for them.
 
 ## Try it
 
