@@ -1,8 +1,13 @@
 import { Clock } from "./Clock";
 import { DinnerPlace } from "./DinnerPlace";
+import { FamilyPlace } from "./FamilyPlace";
+import { HallPlace } from "./HallPlace";
+import { PhotosPlace } from "./PhotosPlace";
 import { Place } from "./Place";
 import { SmallHome } from "./SmallHome";
 import { Sound } from "./Sound";
+import { TeaPlace } from "./TeaPlace";
+import { TvPlace } from "./TvPlace";
 import { WordsUI } from "./WordsUI";
 
 /** The small home is built 37 cm wide; this keeps all of it inside the narrow view. */
@@ -15,7 +20,7 @@ export class TakeTheirPlace extends BaseScriptComponent {
   @input material!: Material;
 
   /** The seven rooms in order. A room with no place yet stays closed. */
-  private places: (Place | null)[] = [new DinnerPlace(), null, null, null, null, null, null];
+  private places: (Place | null)[] = [new DinnerPlace(), new PhotosPlace(), new TeaPlace(), new TvPlace(), new FamilyPlace(), new HallPlace(), null];
   private visited = new Set<number>();
   private home!: SmallHome;
   private words!: WordsUI;

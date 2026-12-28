@@ -9,19 +9,62 @@ const TRACKS = {
   WholeTime: requireAsset("../Sounds/WholeTime.wav") as AudioTrackAsset,
   StrokeWhat: requireAsset("../Sounds/StrokeWhat.wav") as AudioTrackAsset,
   StrokeHelp: requireAsset("../Sounds/StrokeHelp.wav") as AudioTrackAsset,
+  WhosLaughing: requireAsset("../Sounds/WhosLaughing.wav") as AudioTrackAsset,
+  DontYouKnow: requireAsset("../Sounds/DontYouKnow.wav") as AudioTrackAsset,
+  BesideFace: requireAsset("../Sounds/BesideFace.wav") as AudioTrackAsset,
+  ThereSheIs: requireAsset("../Sounds/ThereSheIs.wav") as AudioTrackAsset,
+  MacularWhat: requireAsset("../Sounds/MacularWhat.wav") as AudioTrackAsset,
+  MacularHelp: requireAsset("../Sounds/MacularHelp.wav") as AudioTrackAsset,
+  TeaPlease: requireAsset("../Sounds/TeaPlease.wav") as AudioTrackAsset,
+  OnlyTea: requireAsset("../Sounds/OnlyTea.wav") as AudioTrackAsset,
+  TwoHandles: requireAsset("../Sounds/TwoHandles.wav") as AudioTrackAsset,
+  Lovely: requireAsset("../Sounds/Lovely.wav") as AudioTrackAsset,
+  ParkinsonWhat: requireAsset("../Sounds/ParkinsonWhat.wav") as AudioTrackAsset,
+  ParkinsonHelp: requireAsset("../Sounds/ParkinsonHelp.wav") as AudioTrackAsset,
+  LilyStory: requireAsset("../Sounds/LilyStory.wav") as AudioTrackAsset,
+  LilyAsk: requireAsset("../Sounds/LilyAsk.wav") as AudioTrackAsset,
+  TurnDown: requireAsset("../Sounds/TurnDown.wav") as AudioTrackAsset,
+  HearingWhat: requireAsset("../Sounds/HearingWhat.wav") as AudioTrackAsset,
+  HearingHelp: requireAsset("../Sounds/HearingHelp.wav") as AudioTrackAsset,
+  MayaLost: requireAsset("../Sounds/MayaLost.wav") as AudioTrackAsset,
+  BenLost: requireAsset("../Sounds/BenLost.wav") as AudioTrackAsset,
+  AnnaLost: requireAsset("../Sounds/AnnaLost.wav") as AudioTrackAsset,
+  NoWords: requireAsset("../Sounds/NoWords.wav") as AudioTrackAsset,
+  TeaMum: requireAsset("../Sounds/TeaMum.wav") as AudioTrackAsset,
+  TeaGood: requireAsset("../Sounds/TeaGood.wav") as AudioTrackAsset,
+  AphasiaWhat: requireAsset("../Sounds/AphasiaWhat.wav") as AudioTrackAsset,
+  AphasiaHelp: requireAsset("../Sounds/AphasiaHelp.wav") as AudioTrackAsset,
+  LunchReady: requireAsset("../Sounds/LunchReady.wav") as AudioTrackAsset,
+  WhyStop: requireAsset("../Sounds/WhyStop.wav") as AudioTrackAsset,
+  TouchDark: requireAsset("../Sounds/TouchDark.wav") as AudioTrackAsset,
+  OnlyRug: requireAsset("../Sounds/OnlyRug.wav") as AudioTrackAsset,
+  DementiaWhat: requireAsset("../Sounds/DementiaWhat.wav") as AudioTrackAsset,
+  DementiaHelp: requireAsset("../Sounds/DementiaHelp.wav") as AudioTrackAsset,
+  LilyStoryLost: requireAsset("../Sounds/LilyStoryLost.wav") as AudioTrackAsset,
+  LilyAskLost: requireAsset("../Sounds/LilyAskLost.wav") as AudioTrackAsset,
+  TvMatch: requireAsset("../Sounds/TvMatch.wav") as AudioTrackAsset,
   Bite: requireAsset("../Sounds/Bite.wav") as AudioTrackAsset,
   Enter: requireAsset("../Sounds/Enter.wav") as AudioTrackAsset,
   Leave: requireAsset("../Sounds/Leave.wav") as AudioTrackAsset,
+  Spill: requireAsset("../Sounds/Spill.wav") as AudioTrackAsset,
+  Cup: requireAsset("../Sounds/Cup.wav") as AudioTrackAsset,
+  Click: requireAsset("../Sounds/Click.wav") as AudioTrackAsset,
+  Step: requireAsset("../Sounds/Step.wav") as AudioTrackAsset,
+  Rug: requireAsset("../Sounds/Rug.wav") as AudioTrackAsset,
 };
 export type SoundName = keyof typeof TRACKS;
 
 export class Sound {
   private speaker: AudioComponent;
   private small: AudioComponent;
+  private second: AudioComponent;
+  private room: AudioComponent;
 
   constructor(host: SceneObject) {
     this.speaker = host.createComponent("Component.AudioComponent") as AudioComponent;
     this.small = host.createComponent("Component.AudioComponent") as AudioComponent;
+    this.second = host.createComponent("Component.AudioComponent") as AudioComponent;
+    this.room = host.createComponent("Component.AudioComponent") as AudioComponent;
     this.small.playbackMode = Audio.PlaybackMode.LowLatency;
   }
 
@@ -29,7 +72,25 @@ export class Sound {
     this.play(this.speaker, name);
   }
 
-  play(on: AudioComponent, name: SoundName): void {
+  /** A second voice, over the first. */
+  over(name: SoundName): void {
+    this.play(this.second, name);
+  }
+
+  /** The sound of the room itself. It goes on until its volume is taken to 0. */
+  background(name: SoundName, volume: number): void {
+    this.room.audioTrack = TRACKS[name];
+    this.room.volume = volume;
+    this.room.play(-1);
+    print("SOUND " + name + " goes on at " + volume);
+  }
+
+  backgroundVolume(volume: number): void {
+    this.room.volume = volume;
+    if (volume === 0 && this.room.isPlaying()) this.room.stop(false);
+  }
+
+  private play(on: AudioComponent, name: SoundName): void {
     if (on.isPlaying()) on.stop(false);
     on.audioTrack = TRACKS[name];
     on.play(1);
@@ -41,6 +102,6 @@ export class Sound {
   }
 
   quiet(): void {
-    if (this.speaker.isPlaying()) this.speaker.stop(true);
+    for (const one of [this.speaker, this.second]) if (one.isPlaying()) one.stop(true);
   }
 }

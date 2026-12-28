@@ -33,11 +33,11 @@ The example the build is judged against (proposed; the people are invented): Sam
 | Order | Condition | Place | What happens to you | What helps |
 |---|---|---|---|---|
 | 1 | Stroke, one-sided neglect | Dining table | The food on the left of the plate is missing, and nothing tells you so | Turn the plate |
-| 2 | Macular degeneration | Family photo wall | Each face you look straight at disappears | Look just beside it |
+| 2 | Macular degeneration | Family photo wall | Each face you look straight at disappears | Look just beside it, and say your name |
 | 3 | Parkinson's | Sitting room | You pour tea for a guest; the cup shakes and spills | A cup with two handles |
 | 4 | Hearing loss | In front of the TV | Your granddaughter's words are lost in the noise | Turn the TV down, face her |
 | 5 | Aphasia | Family gathering | The family talks to you and the words make no sense | A short sentence with a gesture or a picture |
-| 6 | Dementia | Hallway | A dark rug looks like a hole in the floor | A rug in the color of the floor |
+| 6 | Dementia | Hallway | A dark rug looks like a hole in the floor | Take the rug up, and keep the floor one plain color |
 | 7 | Glaucoma | Living room | You miss a toy on the floor and a child coming from the side | Scan by turning your head |
 
 ## Hands and input
@@ -45,7 +45,7 @@ The example the build is judged against (proposed; the people are invented): Sam
 - Plate: grab the rim and turn it.
 - Tea: grab the cup, then the cup with two handles. One hand carries the scene.
 - TV: pinch one large volume button on the remote (default).
-- Rug and picture card: pinch to change (default).
+- Rug and picture card: pinch to change (default). The hallway comes to the wearer when they pinch "Walk to the door"; they stay seated.
 - Photo wall, facing Lily, scanning the room: head direction only.
 - Targets are big and highlight when aimed at.
 - Voice: none.

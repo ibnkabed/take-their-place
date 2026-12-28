@@ -75,6 +75,46 @@ export function box(parent: SceneObject, name: string, size: vec3, material: Mat
   return object;
 }
 
+/** A round handle: a ring standing upright, facing the wearer. */
+export function ring(parent: SceneObject, name: string, radius: number, thick: number, material: Material, color: vec4, at: vec3 = vec3.zero()): SceneObject {
+  const object = child(parent, name, at);
+  const builder = start(), around = 24, tube = 10;
+  for (let i = 0; i <= around; i++) {
+    const a = (i / around) * 2 * Math.PI;
+    for (let k = 0; k <= tube; k++) {
+      const b = (k / tube) * 2 * Math.PI;
+      const n = [Math.cos(a) * Math.cos(b), Math.sin(a) * Math.cos(b), Math.sin(b)];
+      builder.appendVerticesInterleaved([Math.cos(a) * radius + n[0] * thick, Math.sin(a) * radius + n[1] * thick, n[2] * thick, n[0], n[1], n[2], 0, 0]);
+    }
+  }
+  for (let i = 0; i < around; i++)
+    for (let k = 0; k < tube; k++) {
+      const p = i * (tube + 1) + k, q = p + tube + 1;
+      builder.appendIndices([p, q, p + 1, p + 1, q, q + 1]);
+    }
+  show(object, builder, material, color);
+  return object;
+}
+
+/** A flat picture facing the wearer. */
+export function picture(parent: SceneObject, name: string, width: number, height: number, texture: Texture, at: vec3 = vec3.zero()): SceneObject {
+  const object = child(parent, name, at);
+  const builder = start(), x = width / 2, y = height / 2;
+  builder.appendVerticesInterleaved([-x, -y, 0, 0, 0, 1, 0, 0, x, -y, 0, 0, 0, 1, 1, 0, x, y, 0, 0, 0, 1, 1, 1, -x, y, 0, 0, 0, 1, 0, 1]);
+  builder.appendIndices([0, 1, 2, 0, 2, 3]);
+  const visual = show(object, builder, requireAsset("../Materials/Picture.mat") as Material, new vec4(1, 1, 1, 1));
+  visual.mainMaterial.mainPass.baseTex = texture;
+  return object;
+}
+
+/** A person at real size. The place is the lowest point of their picture, and they are turned to the wearer. */
+export function person(parent: SceneObject, name: string, look: Texture, height: number, at: vec3): SceneObject {
+  const object = child(parent, name, at);
+  object.getTransform().setLocalRotation(quat.angleAxis(Math.atan2(-at.x, -at.z), vec3.up()));
+  picture(object, "Look", (height * look.getWidth()) / look.getHeight(), height, look, new vec3(0, height / 2, 0));
+  return object;
+}
+
 export function paint(object: SceneObject, color: vec4): void {
   (object.getComponent("Component.RenderMeshVisual") as RenderMeshVisual).mainMaterial.mainPass.baseColor = color;
 }
